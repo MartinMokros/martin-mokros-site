@@ -14,7 +14,7 @@ const devStyleguide = {
 
 export default defineConfig({
   site: 'https://martinmokros.com',
-  integrations: [devStyleguide, sitemap({ filter: (page) => !/\/404\/?$/.test(page) })],
+  integrations: [devStyleguide, sitemap({ filter: (page) => !/\/404\/?$/.test(page) && !/\/aria-m1-/.test(page) })],
   vite: {
     server: {
       watch: {

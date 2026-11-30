@@ -12,6 +12,7 @@ const {
   description = 'Martin Mokroš — Lecturer in Earth Observation at UCL, NCEO Fellow and ARIA Creator; chaired 3DForEcoTech (2021–25). Turning forests into point clouds, and point clouds into decisions.',
   home = false,
   v2 = false, // redesigned page: Geist body + new components (rolling out page by page)
+  noindex = false, // unlisted pages (e.g. the ARIA reviewer page): keep out of search engines
 } = Astro.props;
 // Share card: public/og.jpg (1200×630), the same image on every page.
 const is404 = /^\/404\/?$/.test(Astro.url.pathname);
@@ -27,6 +28,7 @@ const ogImageAlt = 'Martin Mokroš — I turn forests into point clouds and poin
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />

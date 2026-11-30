@@ -1,0 +1,78 @@
+---
+// Unlisted page for ARIA reviewers: 3DTreePrint, Milestone 1 (December 2026).
+// Not linked from anywhere on the site; kept out of the sitemap (astro.config.mjs)
+// and out of search engines (noindex meta here + X-Robots-Tag in public/_headers).
+// The viewers in public/aria-m1-nyfkg21lql/thetford/ are Arbor exports, copied unchanged.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+
+const dir = '/aria-m1-nyfkg21lql/thetford';
+// plot ID, plot area (m²), distance between walking lines (m), scanner angle (°), file size (MB)
+const captures = [
+  { plot: '2516a', area: 200, spacing: 3.5, angle: 45, mb: 11.9 },
+  { plot: '2516a', area: 200, spacing: 3.5, angle: 90, mb: 11.5 },
+  { plot: '2516a', area: 200, spacing: 6, angle: 45, mb: 11.4 },
+  { plot: '2516a', area: 200, spacing: 6, angle: 90, mb: 8.5 },
+  { plot: '2516a', area: 500, spacing: 6, angle: 45, mb: 23.0 },
+  { plot: '2516a', area: 500, spacing: 6, angle: 90, mb: 17.6 },
+  { plot: '2516c', area: 200, spacing: 6, angle: 45, mb: 12.7 },
+  { plot: '2516c', area: 200, spacing: 6, angle: 90, mb: 11.2 },
+];
+const file = (c) => `${dir}/${c.plot}_${c.area}_${c.spacing}_${c.angle}_forest.html`;
+---
+<Base title="3DTreePrint · Thetford results for ARIA — Martin Mokroš" description="Unlisted page: interactive Thetford results for ARIA reviewers." v2={true} noindex={true}>
+  <PageHead label="ARIA · 3DTreePrint · Milestone 1" title="Thetford, tree by tree">Interactive results for ARIA reviewers. Each view is one capture of a Thetford Forest plot, scanned by Forestry England staff with our low-cost Mid-360 rig and processed with Arbor: every tree segmented and modelled as cylinders (QSM).</PageHead>
+  <section class="aria"><div class="wrap g12">
+    <div class="aria__intro reveal">
+      <p class="t-body">The same plots were walked with different settings, so the views can be compared side by side: <b>3.5 m or 6 m</b> between walking lines, and the scanner held at <b>45° or 90°</b>. Plot 2516a was also scanned with a larger 500 m² design. Plot sizes are nominal: each view shows the whole clipped scan, and its side panel gives the counting area behind the stand values.</p>
+    </div>
+
+    <div class="aria__table-wrap reveal">
+      <table class="aria__table">
+        <thead><tr><th>Plot</th><th>Plot size</th><th>Line spacing</th><th>Scanner angle</th><th class="aria__size">Size</th><th><span class="sr">Open</span></th></tr></thead>
+        <tbody>
+          {captures.map((c) => (
+            <tr>
+              <td class="aria__plot">{c.plot}</td>
+              <td>{c.area} m²</td>
+              <td>{c.spacing} m</td>
+              <td>{c.angle}°</td>
+              <td class="aria__size">{c.mb.toFixed(1)} MB</td>
+              <td class="aria__open"><a class="arrow-link" href={file(c)} target="_blank" rel="noopener">Open<span class="aria__long"> 3D view</span> <Icon name="arrow-up-right" /></a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="aria__notes reveal">
+      <h2 class="t-h4">In each view</h2>
+      <ul class="t-body">
+        <li>Drag to rotate, scroll to zoom.</li>
+        <li>Colour the cylinders by fit quality or branch order in the side panel.</li>
+        <li>Hover a tree marker for its values (DBH, H, V).</li>
+        <li>Switch on the points to see the segmentation, coloured by tree (grey = flagged).</li>
+      </ul>
+      <p class="t-sm">Views are 8–23 MB each and need an internet connection. This page is unlisted: please don't share the link. Questions: <a href="mailto:m.mokros@ucl.ac.uk">m.mokros@ucl.ac.uk</a>.</p>
+    </div>
+  </div></section>
+
+<style>
+  .aria{padding-top:0}
+  .aria__intro,.aria__table-wrap,.aria__notes{grid-column:1/-1}
+  .aria__intro b{color:var(--text);font-weight:600}
+  .aria__table-wrap{margin-top:var(--s-6);overflow-x:auto}
+  .aria__table{width:100%;border-collapse:collapse;font-size:var(--fs-base);font-variant-numeric:tabular-nums}
+  .aria__table th{font-family:var(--font-mono);font-size:var(--fs-label);font-weight:400;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted);text-align:left;padding:0 var(--s-4) var(--s-3) 0;border-bottom:1px solid var(--line-strong)}
+  .aria__table td{padding:var(--s-3) var(--s-4) var(--s-3) 0;border-bottom:1px solid rgba(117,121,109,.3);color:var(--text);white-space:nowrap}
+  .aria__plot{font-family:var(--font-mono)}
+  td.aria__size{color:var(--text-muted);font-size:var(--fs-sm)}
+  .aria__open{text-align:right;padding-right:0!important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .aria__notes{margin-top:var(--s-7);max-width:var(--measure)}
+  .aria__notes ul{margin:var(--s-3) 0 var(--s-4);padding-left:1.2em}
+  .aria__notes a{color:var(--text)}
+  @media(max-width:640px){.aria__size,.aria__long{display:none}.aria__table td{padding-right:var(--s-3)}}
+</style>
+</Base>
