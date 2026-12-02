@@ -5,3 +5,11 @@
 /aria-m1-nyfkg21lql/*
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
+
+# Unlisted forest visual (ARIA board): keep out of search engines, don't leak the URL to third parties.
+/forest-visual-lwuysynzqo
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+/forest-visual-lwuysynzqo/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
